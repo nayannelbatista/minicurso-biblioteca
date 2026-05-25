@@ -1,0 +1,30 @@
+<div class="card" [class.lido]="livro().lido">
+  <div class="card-spine"></div>
+
+  <div class="card-content">
+    <div class="card-top">
+      <span class="genero-badge">{{ livro().genero }}</span>
+      <span
+        class="status-badge"
+        [class.lido-badge]="livro().lido"
+        [class.nao-lido-badge]="!livro().lido"
+      >
+        {{ livro().lido ? '✓ Lido' : '• Na fila' }}
+      </span>
+    </div>
+
+    <h3 class="titulo">{{ livro().titulo }}</h3>
+    <p class="autor">{{ livro().autor }}</p>
+
+    @if (livro().lido) {
+      <div class="estrelas">{{ gerarEstrelas(livro().nota) }}</div>
+    } @else {
+      <div class="estrelas"></div>
+    }
+
+    <div class="card-actions">
+      <button class="btn-editar" (click)="editar.emit(livro())">✏️</button>
+      <button class="btn-deletar" (click)="deletar.emit(livro().id!)">🗑️</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+.form-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--marrom);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--creme);
+}
+
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--marrom-claro);
+  font-weight: 700;
+}
+
+.campo input,
+.campo select {
+  padding: 10px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  color: var(--marrom);
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--dourado);
+}
+
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--creme);
+  border-radius: 8px;
+}
+
+.campo-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--verde);
+  cursor: pointer;
+}
+
+.campo-check label {
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--marrom);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-cancelar {
+  flex: 1;
+  padding: 12px;
+  background: white;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: var(--cinza);
+  transition: background-color 0.2s;
+}
+
+.btn-cancelar:hover {
+  background: var(--creme);
+}
+
+.btn-salvar {
+  flex: 2;
+  padding: 12px;
+  background: var(--marrom);
+  color: var(--creme);
+  border: none;
+  border-radius: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-salvar:hover {
+  background: var(--marrom-claro);
+}
+
+.btn-salvar:disabled {
+  background: #ccc;
+  color: #888;
+  cursor: not-allowed;
+}

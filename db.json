@@ -1,0 +1,125 @@
+{
+  "livros": [
+    {
+      "id": "1",
+      "titulo": "Moby Dick",
+      "autor": "Herman Melville",
+      "genero": "Clássico",
+      "lido": false,
+      "nota": null
+    },
+    {
+      "id": "2",
+      "titulo": "Drácula",
+      "autor": "Bram Stoker",
+      "genero": "Terror",
+      "lido": true,
+      "nota": 5
+    },
+    {
+      "id": "3",
+      "titulo": "Jane Eyre",
+      "autor": "Charlotte Brontë",
+      "genero": "Romance",
+      "lido": true,
+      "nota": 5
+    },
+    {
+      "id": "4",
+      "titulo": "Frankenstein",
+      "autor": "Mary Shelley",
+      "genero": "Terror",
+      "lido": false,
+      "nota": null
+    },
+    {
+      "id": "5",
+      "titulo": "O Conde de Monte Cristo",
+      "autor": "Alexandre Dumas",
+      "genero": "Clássico",
+      "lido": true,
+      "nota": 5
+    },
+    {
+      "id": "6",
+      "titulo": "O Morro dos Ventos Uivantes",
+      "autor": "Emily Brontë",
+      "genero": "Romance",
+      "lido": false,
+      "nota": null
+    },
+    {
+      "id": "7",
+      "titulo": "Fahrenheit 451",
+      "autor": "Ray Bradbury",
+      "genero": "Ficção Científica",
+      "lido": true,
+      "nota": 4
+    },
+    {
+      "id": "8",
+      "titulo": "1984",
+      "autor": "George Orwell",
+      "genero": "Distopia",
+      "lido": true,
+      "nota": 5
+    },
+    {
+      "id": "9",
+      "titulo": "O Deserto dos Tártaros",
+      "autor": "Dino Buzzati",
+      "genero": "Clássico",
+      "lido": false,
+      "nota": null
+    },
+    {
+      "id": "10",
+      "titulo": "Grandes Esperanças",
+      "autor": "Charles Dickens",
+      "genero": "Clássico",
+      "lido": false,
+      "nota": null
+    },
+    {
+      "id": "11",
+      "titulo": "Dom Quixote",
+      "autor": "Miguel de Cervantes",
+      "genero": "Clássico",
+      "lido": false,
+      "nota": null
+    },
+    {
+      "id": "12",
+      "titulo": "Crime e Castigo",
+      "autor": "Fiódor Dostoiévski",
+      "genero": "Clássico",
+      "lido": true,
+      "nota": 5
+    },
+    {
+      "id": "13",
+      "titulo": "A Metamorfose",
+      "autor": "Franz Kafka",
+      "genero": "Clássico",
+      "lido": true,
+      "nota": 4
+    },
+    {
+      "id": "14",
+      "titulo": "O Retrato de Dorian Gray",
+      "autor": "Oscar Wilde",
+      "genero": "Clássico",
+      "lido": false,
+      "nota": null
+    },
+    {
+      "id": "15",
+      "titulo": "Madame Bovary",
+      "autor": "Gustave Flaubert",
+      "genero": "Romance",
+      "lido": false,
+      "nota": null
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --creme: #f5f0e8;
+  --marrom: #4a3728;
+  --marrom-claro: #7a5c44;
+  --dourado: #c9a84c;
+  --verde: #2d6a4f;
+  --vermelho-suave: #c0392b;
+  --cinza: #666;
+}
+
+body {
+  background-color: var(--creme);
+  font-family: 'Lato', sans-serif;
+  color: var(--marrom);
+}

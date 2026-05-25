@@ -1,0 +1,117 @@
+.card {
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(74, 55, 40, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(74, 55, 40, 0.18);
+}
+
+.card-spine {
+  width: 8px;
+  background: var(--marrom-claro);
+  flex-shrink: 0;
+}
+
+.card.lido .card-spine {
+  background: var(--verde);
+}
+
+.card-content {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.genero-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--marrom-claro);
+  font-weight: 700;
+}
+
+.status-badge {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.lido-badge {
+  background: #d4edda;
+  color: var(--verde);
+}
+
+.nao-lido-badge {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--marrom);
+  line-height: 1.3;
+}
+
+.autor {
+  font-size: 0.85rem;
+  color: var(--cinza);
+  font-style: italic;
+}
+
+.estrelas {
+  font-size: 1rem;
+  color: var(--dourado);
+  letter-spacing: 2px;
+  min-height: 1.5rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  justify-content: end;
+}
+
+.btn-editar,
+.btn-deletar {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  background: var(--creme);
+  transition: background-color 0.2s;
+}
+
+.btn-editar:hover {
+  background: #ece5d8;
+}
+
+.btn-deletar {
+  background: #fdecea;
+  border-color: #f5c6cb;
+}
+
+.btn-deletar:hover {
+  background: #f8d7da;
+}

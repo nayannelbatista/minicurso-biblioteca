@@ -1,0 +1,44 @@
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">{{ livros().length }}</span>
+    <span class="stat-label">Total</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num verde">{{ totalLidos() }}</span>
+    <span class="stat-label">Lidos</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num dourado">{{ totalNaoLidos() }}</span>
+    <span class="stat-label">Para ler</span>
+  </div>
+  <button class="btn-adicionar" (click)="abrirFormulario()">+ Adicionar Livro</button>
+</div>
+
+@if (mostrarFormulario()) {
+  <div class="modal-overlay" (click)="fecharFormulario()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <app-livro-form
+        [livro]="livroEmEdicao()"
+        (salvar)="salvarLivro($event)"
+        (cancelar)="fecharFormulario()"
+      />
+    </div>
+  </div>
+}
+
+@if (livros().length > 0) {
+  <div class="livros-grid">
+    @for (livro of livros(); track livro.id) {
+      <app-livro-card
+        [livro]="livro"
+        (editar)="editarLivro($event)"
+        (deletar)="deletarLivro($event)"
+      />
+    }
+  </div>
+} @else {
+  <div class="estado-vazio">
+    <p>📖 Nenhum livro na biblioteca ainda.</p>
+    <p>Adicione o primeiro!</p>
+  </div>
+}

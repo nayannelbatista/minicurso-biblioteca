@@ -1,0 +1,65 @@
+<div class="form-header">
+  <h2>{{ livro() ? '✏️ Editar Livro' : '📖 Novo Livro' }}</h2>
+</div>
+
+<div class="form-body" [formGroup]="form">
+  <div class="campo">
+    <label for="titulo">Título</label>
+    <input id="titulo" formControlName="titulo" placeholder="Nome do livro" />
+    @if (form.controls.titulo.invalid && form.controls.titulo.touched) {
+      <span class="erro">Campo obrigatório</span>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="autor">Autor</label>
+    <input id="autor" formControlName="autor" placeholder="Nome do autor" />
+    @if (form.controls.autor.invalid && form.controls.autor.touched) {
+      <span class="erro">Campo obrigatório</span>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="genero">Gênero</label>
+    <select id="genero" formControlName="genero">
+      <option value="">Selecione...</option>
+      <option>Fantasia</option>
+      <option>Ficção Científica</option>
+      <option>Romance</option>
+      <option>Distopia</option>
+      <option>Histórico</option>
+      <option>Terror</option>
+      <option>Não-ficção</option>
+      <option>Outro</option>
+    </select>
+    @if (form.controls.genero.invalid && form.controls.genero.touched) {
+      <span class="erro">Campo obrigatório</span>
+    }
+  </div>
+
+  <div class="campo-check">
+    <input id="lido" type="checkbox" formControlName="lido" />
+    <label for="lido">Já li este livro</label>
+  </div>
+
+  @if (form.controls.lido.value) {
+    <div class="campo">
+      <label for="nota">Nota (1-5)</label>
+      <select id="nota" formControlName="nota">
+        <option [ngValue]="null">Sem nota</option>
+        <option [ngValue]="1">★ — Não gostei</option>
+        <option [ngValue]="2">★★ — Ok</option>
+        <option [ngValue]="3">★★★ — Bom</option>
+        <option [ngValue]="4">★★★★ — Ótimo</option>
+        <option [ngValue]="5">★★★★★ — Incrível!</option>
+      </select>
+    </div>
+  }
+</div>
+
+<div class="form-actions">
+  <button class="btn-cancelar" (click)="cancelar.emit()">Cancelar</button>
+  <button class="btn-salvar" (click)="onSubmit()" [attr.disabled]="form.invalid ? true : null">
+    {{ livro() ? 'Salvar alterações' : 'Adicionar livro' }}
+  </button>
+</div>
