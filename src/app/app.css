@@ -1,38 +1,71 @@
 .app-wrapper { min-height: 100vh; }
 
 .app-header {
-  background: var(--marrom);
-  padding: 24px 40px;
-  border-bottom: 4px solid var(--dourado);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
 }
 
 .header-content {
-  max-width: 1100px;
+  max-width: 1180px;
+  min-height: 72px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 16px;
+  padding: 0 28px;
+  gap: 32px;
 }
 
-.header-icon { font-size: 2.5rem; }
+.brand { display: flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--roxo), #9a8fff);
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  box-shadow: 0 8px 18px rgba(108, 92, 231, 0.25);
+}
 
 h1 {
   font-family: 'Playfair Display', serif;
-  color: var(--creme);
-  font-size: 2rem;
+  color: var(--marrom);
+  font-size: 1.1rem;
+  line-height: 1.1;
 }
 
 .header-sub {
-  color: var(--dourado);
-  font-size: 0.85rem;
-  font-weight: 300;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-top: 2px;
+  color: var(--cinza);
+  font-size: 0.72rem;
+  margin-top: 3px;
 }
 
+nav { display: flex; gap: 6px; margin-left: 28px; }
+.nav-link { color: var(--cinza); text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 9px 12px; border-radius: 8px; }
+.nav-link:hover, .nav-link.ativo { background: #f0efff; color: var(--roxo); }
+.perfil { margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #ebe8ff; color: var(--roxo); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+
 main {
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 46px 28px 64px;
+}
+
+.boas-vindas { margin-bottom: 28px; }
+.eyebrow { color: var(--roxo); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 7px; }
+.boas-vindas h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.7rem); letter-spacing: -0.04em; color: var(--marrom); }
+.boas-vindas > div > p:last-child { color: var(--cinza); margin-top: 7px; }
+
+@media (max-width: 640px) {
+  .header-content { padding: 0 18px; gap: 12px; }
+  nav { display: none; }
+  main { padding: 32px 18px 48px; }
 }

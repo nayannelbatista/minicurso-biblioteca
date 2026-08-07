@@ -14,10 +14,6 @@ export class LivroService {
     return this.http.get<Livro[]>(this.apiUrl);
   }
 
-  getLivro(id: number): Observable<Livro> {
-    return this.http.get<Livro>(`${this.apiUrl}/${id}`);
-  }
-
   criarLivro(livro: Livro): Observable<Livro> {
     return this.http.post<Livro>(this.apiUrl, livro);
   }
@@ -28,5 +24,9 @@ export class LivroService {
 
   deletarLivro(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+    getLivro(id: number): Observable<Livro> {
+    return this.http.get<Livro>(`${this.apiUrl}/${id}`);
   }
 }

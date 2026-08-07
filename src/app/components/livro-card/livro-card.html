@@ -23,8 +23,8 @@
     }
 
     <div class="card-actions">
-      <button class="btn-editar" (click)="editar.emit(livro())">✏️</button>
-      <button class="btn-deletar" (click)="deletar.emit(livro().id!)">🗑️</button>
+      <button class="btn-editar" title="Editar livro" aria-label="Editar livro" (click)="editar.emit(livro())">✏️</button>
+      <button class="btn-deletar" title="Remover livro" aria-label="Remover livro" (click)="deletar.emit(livro().id!)">🗑️</button>
     </div>
   </div>
 </div>

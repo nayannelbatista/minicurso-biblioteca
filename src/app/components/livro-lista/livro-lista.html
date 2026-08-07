@@ -11,8 +11,23 @@
     <span class="stat-num dourado">{{ totalNaoLidos() }}</span>
     <span class="stat-label">Para ler</span>
   </div>
-  <button class="btn-adicionar" (click)="abrirFormulario()">+ Adicionar Livro</button>
+  <button class="btn-adicionar" (click)="abrirFormulario()"><span>+</span> Adicionar livro</button>
 </div>
+
+<section class="ferramentas" aria-label="Filtrar livros">
+  <label class="campo-busca">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" placeholder="Buscar por título, autor ou gênero" (input)="atualizarBusca($event)" />
+  </label>
+  <label class="campo-filtro">
+    <span>Status</span>
+    <select (change)="atualizarFiltro($event)">
+      <option value="todos">Todos os livros</option>
+      <option value="lidos">Já li</option>
+      <option value="pendentes">Quero ler</option>
+    </select>
+  </label>
+</section>
 
 @if (mostrarFormulario()) {
   <div class="modal-overlay" (click)="fecharFormulario()">
@@ -26,9 +41,12 @@
   </div>
 }
 
-@if (livros().length > 0) {
+@if (livrosFiltrados().length > 0) {
+  <div class="lista-cabecalho">
+    <p>{{ livrosFiltrados().length }} {{ livrosFiltrados().length === 1 ? 'livro encontrado' : 'livros encontrados' }}</p>
+  </div>
   <div class="livros-grid">
-    @for (livro of livros(); track livro.id) {
+    @for (livro of livrosFiltrados(); track livro.id) {
       <app-livro-card
         [livro]="livro"
         (editar)="editarLivro($event)"
@@ -38,7 +56,8 @@
   </div>
 } @else {
   <div class="estado-vazio">
-    <p>📖 Nenhum livro na biblioteca ainda.</p>
-    <p>Adicione o primeiro!</p>
+    <span aria-hidden="true">⌕</span>
+    <p>Nenhum livro encontrado</p>
+    <small>Tente ajustar sua busca ou os filtros.</small>
   </div>
 }

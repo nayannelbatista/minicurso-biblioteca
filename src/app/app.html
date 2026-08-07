@@ -1,14 +1,28 @@
 <div class="app-wrapper">
   <header class="app-header">
     <div class="header-content">
-      <span class="header-icon">📚</span>
-      <div>
-        <h1>Minha Biblioteca</h1>
-        <p class="header-sub">Organize seus livros com Angular</p>
-      </div>
+      <a class="brand" href="#" aria-label="Minha Biblioteca">
+        <span class="brand-mark">M</span>
+        <div>
+          <h1>Minha Biblioteca</h1>
+          <p class="header-sub">Sua estante, do seu jeito</p>
+        </div>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="nav-link ativo" href="#minha-estante">Minha estante</a>
+        <a class="nav-link" href="#leituras">Leituras</a>
+      </nav>
+      <button class="perfil" type="button" aria-label="Abrir perfil">NB</button>
     </div>
   </header>
-  <main>
+  <main id="minha-estante">
+    <section class="boas-vindas" aria-labelledby="pagina-titulo">
+      <div>
+        <p class="eyebrow">Visão geral</p>
+        <h2 id="pagina-titulo">Sua estante</h2>
+        <p>Acompanhe suas leituras e escolha a próxima história.</p>
+      </div>
+    </section>
     <app-livro-lista />
   </main>
 </div>
